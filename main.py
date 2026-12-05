@@ -105,7 +105,7 @@ class Bank:
 
                     if choice == '1':
 
-                        obj_found_transfer = Found_transfer('', '','0',user['id'])
+                        obj_found_transfer = Found_transfer('', '0',user['id'],'')
                         obj_found_transfer.found_transfer()
 
                     elif choice == '2':
@@ -133,13 +133,13 @@ class Bank:
 
                     elif choice == '4':
 
-                        obj_utils = Utils()
+                        obj_utils = Utils(user['id'])
 
                         user_request_utils = input('which one do you want?(withraw_payment / deposit_payment) :')
 
                         if user_request_utils == 'withraw_payment':
 
-                            print(obj_utils.withraw_payment())
+                            print(obj_utils.withdraw_payment())
 
                         elif user_request_utils == 'deposit_payment':
 

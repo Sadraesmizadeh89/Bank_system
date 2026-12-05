@@ -22,5 +22,13 @@
           "amount": "500000000",
           "interest_rate": 20,
           "total_repayment": "500000000"
+     },
+     {
+          "loan_id": 4,
+          "user_id": 2,
+          "installments": "12",
+          "amount": "70000000",
+          "interest_rate": 4,
+          "total_repayment": "70000000"
      }
 ]

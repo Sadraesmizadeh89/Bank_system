@@ -70,11 +70,9 @@ class Loan:
 
         total_repayment = ((interest_rate // 100) * amount) + amount
 
-        print('You are required to pay the bank an additional' /
-              f'{interest_rate} as interest rate.')
+        print(f'You are required to pay the bank an additional{interest_rate} as interest rate.')
         
-        print(f'your total repayment is {total_repayment}' /
-              f'and you have to pay this money back in {installments} month.')
+        print(f'your total repayment is {total_repayment} and you have to pay this money back in {installments} month.')
 
         
 
