@@ -1,24 +1,22 @@
+import json
+
 class Account:
-    def __init__(self,balance='20000000',card_password = '3024'):
-        self.balance = balance
-        self.card_password = card_password
+    def __init__(self,user_id):
+        with open('./save_new_account.json', 'r') as rebal:   # rebal --> read_balance
+            self.account_balance = json.load(rebal)
 
-    def account_balance(self):
-        return f'Your account balance is equal to :{self.balance}'
-    def changing_password(self):
-        password1 = input('Please enter your desired password ' /
-                          '(make sure the password is 4 digits long):')
-        
-        password2 = input('Please enter your desired password again ' /
-                          '(make sure the password is 4 digits long):')
+        self.user_id = user_id
 
-        
-        if len(password1) == 4 and len(password2) == 4 and password1 == password2:
-            self.card_password = password1
-            return 'password changed'
-        else:
-            return 'You did not perform the operation correctly. Please try again.'
-# obj = Account()
+        self.user_index = next(
+            (i for i, user in enumerate(self.account_balance)
+            if str(user['id']) == str(self.user_id)),
+            None
+        )
 
-# print(obj.account_balance())
-# print(obj.changing_password())
+        if self.user_index is None:
+            print('User account not found')
+            return
+
+    def user_account_balance(self):
+        return f'your account balance is equal to :{self.account_balance[self.user_index]['balance']}'
+

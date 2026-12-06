@@ -115,20 +115,16 @@ class Bank:
 
                     elif choice == '3':
 
-                        obj_account = Account()
+                        obj_account = Account(user['id'])
 
                         user_request_account = input('which one do you want?(account_balance / changing_password) :')
 
                         if user_request_account == 'account_balance':
 
-                            print(obj_account.account_balance())
-
-                        elif user_request_account == 'changing_password':
-
-                            print(obj_account.changing_password())
+                            print(obj_account.user_account_balance())
 
                         else:
-
+ 
                             print('amount enter is invalid')
 
                     elif choice == '4':
